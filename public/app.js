@@ -1,18 +1,18 @@
-const $=i=>document.getElementById(i),MM=2480/210;
+const $=i=>document.getElementById(i),MM=2480/210,TAPE=12; // TAPE: mm wit rondom elk woord, voor plakband
 const up=s=>s.trim().replace(/\s+/g,' ').toLocaleUpperCase('nl');
 const text={big:'Gereedschap',small:'Schroeven, spijkers, pluggen, bouten'};
 let mode='big',sheet;
 const words=()=>mode==='big'?[up($('word').value)].filter(Boolean):$('word').value.split(/[,;\n]+/).map(up).filter(Boolean);
 
-// Zet één tekst zo groot mogelijk in een vak, met 5 mm marge links en rechts
+// Zet één tekst zo groot mogelijk in een vak, met rondom TAPE mm wit
 function label(x,t,X,Y,W,H){
   const F=s=>x.font=`bold ${s}px Arial, Helvetica, sans-serif`,w=t.split(' ');let best=null;
   for(let i=1;i<=w.length;i++){
     const L=[w.slice(0,i).join(' '),w.slice(i).join(' ')].filter(Boolean),n=L.length;
     F(100);const m=L.map(l=>x.measureText(l));
     const a=m[0].actualBoundingBoxAscent/100,d=Math.max(0,m[n-1].actualBoundingBoxDescent)/100;
-    const wide=Math.min(...m.map(q=>100*(W-10*MM)/(q.actualBoundingBoxLeft+q.actualBoundingBoxRight)));
-    const high=H*.9/(a+d+n-1),s=Math.min(wide,high),full=wide<=high;
+    const wide=Math.min(...m.map(q=>100*(W-2*TAPE*MM)/(q.actualBoundingBoxLeft+q.actualBoundingBoxRight)));
+    const high=(H-2*TAPE*MM)/(a+d+n-1),s=Math.min(wide,high),full=wide<=high;
     if(!best||(full&&!best.full)||(full===best.full&&s>best.s))best={s,L,a,d,full};
   }
   F(best.s);const n=best.L.length,y=Y+H/2+(best.a-best.d-(n-1))*best.s/2;
