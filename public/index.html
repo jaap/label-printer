@@ -16,9 +16,20 @@
 <fieldset><legend>Soort label</legend>
 <label class="opt"><input type="radio" name="mode" id="big" checked><span><b>Grote container</b>Eén woord, vier keer op A4</span></label>
 <label class="opt"><input type="radio" name="mode" id="small"><span><b>Kleine containers</b>Meerdere woorden, elk één keer op A5-formaat</span></label>
+<label class="opt"><input type="radio" name="mode" id="list"><span><b>Inhoud van een doos</b>Kopje met een lijst eronder</span></label>
 </fieldset>
+<div id="single">
 <label class="word" for="word" id="lab"></label>
 <textarea id="word" rows="1" enterkeyhint="go" autocomplete="off" spellcheck="false"></textarea>
+</div>
+<div id="multi" hidden>
+<fieldset class="two"><legend>Breedte</legend>
+<label class="opt"><input type="radio" name="width" id="w4" checked><b>A4 breed</b></label>
+<label class="opt"><input type="radio" name="width" id="w5"><b>A5 breed</b></label>
+</fieldset>
+<div id="cards"></div>
+<button id="add" class="alt">+ Nog een label</button>
+</div>
 <label class="chk" id="a5row"><input type="checkbox" id="a5"><span>Er zit A5-papier in de printer</span></label>
 <button id="save">Printen</button>
 <button id="pdf" class="alt">PDF maken</button>
@@ -26,4 +37,9 @@
 <p id="err" role="alert" hidden>De PDF is niet gemaakt. Probeer het opnieuw.</p>
 <p id="msg"></p></div>
 <div id="pages" role="img" aria-label="Voorbeeld van de print"></div></main>
+<template id="card"><section class="card">
+<label class="word">Kopje</label><input type="text" enterkeyhint="next" autocomplete="off" spellcheck="false">
+<label class="word">Inhoud, één ding per regel</label><textarea rows="3" autocomplete="off" spellcheck="false"></textarea>
+<button class="del">Verwijder</button>
+</section></template>
 </body></html>
