@@ -1,4 +1,4 @@
-const $=i=>document.getElementById(i),MM=2480/210,TAPE=12; // TAPE: mm wit rondom elk woord, voor plakband
+const $=i=>document.getElementById(i),MM=2480/210,TAPE=20; // TAPE: mm wit rondom elk woord, voor plakband
 const up=s=>s.trim().replace(/\s+/g,' ').toLocaleUpperCase('nl');
 const text={big:'Gereedschap',small:'Schroeven, spijkers, pluggen, bouten'};
 let mode='big',sheet;
