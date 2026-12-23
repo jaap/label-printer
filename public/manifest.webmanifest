@@ -1,0 +1,23 @@
+{
+  "name": "Containerlabels printen",
+  "short_name": "Labels",
+  "lang": "nl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffd21f",
+  "theme_color": "#ffd21f",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
