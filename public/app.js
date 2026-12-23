@@ -54,9 +54,15 @@ const focus=()=>{if(matchMedia('(pointer:coarse)').matches)return;$('word').focu
 for(const m of['big','small'])$(m).onchange=()=>{set(m);keep();focus()};
 $('a5').onchange=()=>{draw();keep()};
 $('word').oninput=draw;
-$('word').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(words().length)window.print()}};
-$('save').onclick=()=>window.print();
-$('pdf').onclick=async()=>{
+$('word').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(words().length)print()}};
+// iOS zet bij window.print() altijd eigen marges en een voettekst om de pagina.
+// Een PDF via het deelmenu houdt wel de volle breedte.
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const print=()=>ios?pdf():window.print();
+$('save').onclick=print;
+$('pdf').onclick=pdf;
+$('pdf').hidden=ios;$('ios').hidden=!ios;
+async function pdf(){
   try{
     const [w,h]=sheet,o=w>h?'l':'p',p=new jspdf.jsPDF({unit:'mm',format:[w,h],orientation:o});
     [...$('pages').children].forEach((c,i)=>{if(i)p.addPage([w,h],o);p.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h)});
@@ -66,7 +72,7 @@ $('pdf').onclick=async()=>{
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file]});
     else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
   }catch(e){if(e.name!=='AbortError')$('err').hidden=false}
-};
+}
 addEventListener('afterprint',focus);
 let s={};try{s=JSON.parse(localStorage.getItem('labels'))||{}}catch(e){}
 $('a5').checked=!!s.a5;$('word').value=text.big;set(s.mode==='small'?'small':'big');focus();
